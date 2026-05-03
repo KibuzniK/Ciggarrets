@@ -5,9 +5,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/Ciggarrets/',
   plugins: [react()],
-  server: {
-    allowedHosts: ['undamaged-camera-herbicide.ngrok-free.dev'],
-  },
 })
 
 
