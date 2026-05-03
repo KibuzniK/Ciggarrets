@@ -38,7 +38,7 @@ function makeSmoke(containerWidth) {
 
 const STATE_LABELS  = ['היום אני מפסיק', 'נשבע שזהו', '?אולי רק אחת', 'מגיע לי נו',  'זאת האחרונה']
 const HEALTH_COLORS = ['#3B6D11', '#639922', '#BA7517', '#993C1D', '#791F1F']
-const Face = [Face1, Face2, Face3, Face4, Face5]
+const Face = [{ src: Face1 }, { src: Face2 }, { src: Face3 }, { src: Face4 }, { src: Face5 }]
 
 function getState(val) {
   if (val < 20) return 0
@@ -203,8 +203,7 @@ export default function CigaretteLever({ cigaretteRef, isHovering, isHeld, onSli
         {/* RIGHT: face */}
         <div className="cl-endpoint cl-endpoint--right">
           {/* 🔁 Swap with: <img src={`/assets/face-${currentState + 1}.png`} alt="face" className="asset-face" /> */}
-          <img src={Face[currentState]} className="asset-face" />
-          
+            <img src={Face[currentState].src} className="asset-face" />           
         </div>
       </div>
 

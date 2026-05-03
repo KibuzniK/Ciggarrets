@@ -50,7 +50,7 @@ export default function App() {
         className="custom-cursor"
         ref={cursorRef}
         style={{
-          backgroundImage: `url(${isHeld ? HandHold : Hand})`,
+          backgroundImage: `url(${isHeld ? {HandHold} : {Hand}})`,
           filter: `saturate(${1 - sliderVal / 100}) contrast(${1 + sliderVal / 100})`
         }}
       />
