@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import CigaretteLever from './CigaretteLever'
 import './App.css'
+import Hand from './assets/Hand.png';
+import HandHold from './assets/HandHold.png';
 
 export default function App() {
   const cursorRef = useRef(null)
@@ -48,7 +50,7 @@ export default function App() {
         className="custom-cursor"
         ref={cursorRef}
         style={{
-          backgroundImage: `url(${isHeld ? '/assets/HandHold.png' : '/assets/Hand.png'})`,
+          backgroundImage: `url(${isHeld ? HandHold : Hand})`,
           filter: `saturate(${1 - sliderVal / 100}) contrast(${1 + sliderVal / 100})`
         }}
       />

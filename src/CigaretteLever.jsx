@@ -1,5 +1,14 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import './CigaretteLever.css'
+import Package from './assets/Package.png';
+import Star from './assets/Star.png';
+import Cigarette from './assets/Cigarette.png';
+import Face1 from './assets/Face1.png';
+import Face2 from './assets/Face2.png';
+import Face3 from './assets/Face3.png';
+import Face4 from './assets/Face4.png';
+import Face5 from './assets/Face5.png';
+
 
 // ─── Flying cigarette ────────────────────────────────────────────────────────
 
@@ -29,6 +38,7 @@ function makeSmoke(containerWidth) {
 
 const STATE_LABELS  = ['היום אני מפסיק', 'נשבע שזהו', '?אולי רק אחת', 'מגיע לי נו',  'זאת האחרונה']
 const HEALTH_COLORS = ['#3B6D11', '#639922', '#BA7517', '#993C1D', '#791F1F']
+const Face = [Face1, Face2, Face3, Face4, Face5]
 
 function getState(val) {
   if (val < 20) return 0
@@ -117,7 +127,7 @@ export default function CigaretteLever({ cigaretteRef, isHovering, isHeld, onSli
         {/* LEFT: cig pack */}
         <div className="cl-endpoint cl-endpoint--left">
           {/* 🔁 Swap with: <img src="/assets/pack.png" alt="cigarette pack" className="asset-pack" /> */}
-          <img src="/assets/Package.png" className="asset-pack" />
+          <img src={Package} className="asset-pack" />
         </div>
 
         {/* LEVER TRACK */}
@@ -129,7 +139,7 @@ export default function CigaretteLever({ cigaretteRef, isHovering, isHeld, onSli
           {/* Star background behind the cigarette */}
           {showStar && (
             <img
-              src="/assets/Star.png"
+              src={Star}
               className="asset-star"
               alt="star"
               style={{ left: `${thumbPx}px` }}
@@ -146,7 +156,7 @@ export default function CigaretteLever({ cigaretteRef, isHovering, isHeld, onSli
             }}
           >
             {/* 🔁 Swap with: <img src="/assets/cig.png" alt="cigarette" className="asset-cig" /> */}
-            <img src="/assets/Cigarette.png" className="asset-cig" style={{ transform: `rotate(${cigRotation}deg)` }} />
+            <img src={Cigarette} className="asset-cig" style={{ transform: `rotate(${cigRotation}deg)` }} />
           </div>
 
           {/* Flying cigarettes 
@@ -193,7 +203,7 @@ export default function CigaretteLever({ cigaretteRef, isHovering, isHeld, onSli
         {/* RIGHT: face */}
         <div className="cl-endpoint cl-endpoint--right">
           {/* 🔁 Swap with: <img src={`/assets/face-${currentState + 1}.png`} alt="face" className="asset-face" /> */}
-          <img src={`/assets/Face${currentState + 1}.png`} className="asset-face" />
+          <img src={Face[currentState]} className="asset-face" />
           
         </div>
       </div>
